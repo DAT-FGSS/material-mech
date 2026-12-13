@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>材料的機械特性｜粉嶺官立中學 DAT</title>
+  <title>材料的特性｜粉嶺官立中學 DAT</title>
     <style id="rams-braun-ui-tokens">
     :root {
-      /* yangyue1974/rams-braun-ui warm-neutral matte palette (no pure #000 or #fff) */
       --background: #EAE8E1;
       --card: #F6F5F0;
       --border: #CFCBC1;
@@ -29,7 +28,6 @@
     }
     h1, h2, p { margin: 0; }
     button { font-family: inherit; }
-    .hidden { display: none; }
     .min-h-screen { min-height: 100vh; }
     .max-w-6xl { max-width: 1180px; margin: 0 auto; }
     .mx-auto { margin-left: auto; margin-right: auto; }
@@ -38,33 +36,34 @@
     .px-3 { padding-left: 12px; padding-right: 12px; }
     .px-2\.5 { padding-left: 10px; padding-right: 10px; }
     .px-2 { padding-left: 8px; padding-right: 8px; }
+    .py-6 { padding-top: 24px; padding-bottom: 24px; }
     .py-5 { padding-top: 20px; padding-bottom: 20px; }
     .py-4 { padding-top: 16px; padding-bottom: 16px; }
     .py-3\.5 { padding-top: 14px; padding-bottom: 14px; }
     .py-1 { padding-top: 4px; padding-bottom: 4px; }
     .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
     .p-5 { padding: 20px; }
-    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-3\.5 { padding-left: 14px; padding-right: 14px; padding-top: 14px; padding-bottom: 14px; }
     .pt-6 { padding-top: 24px; }
     .pt-4 { padding-top: 16px; }
+    .pt-3\.5 { padding-top: 14px; }
     .pt-3 { padding-top: 12px; }
-    .pt-2\.5 { padding-top: 10px; }
-    .pt-0\.5 { padding-top: 2px; }
     .pb-12 { padding-bottom: 48px; }
     .pb-10 { padding-bottom: 40px; }
     .pb-5 { padding-bottom: 20px; }
-    .pb-4 { padding-bottom: 16px; }
     .mt-1 { margin-top: 4px; }
     .mt-0\.5 { margin-top: 2px; }
+    .mb-1\.5 { margin-bottom: 6px; }
     .mb-1 { margin-bottom: 4px; }
     .mt-auto { margin-top: auto; }
     .space-y-6 > * + * { margin-top: 24px; }
     .space-y-5 > * + * { margin-top: 20px; }
     .space-y-4 > * + * { margin-top: 16px; }
     .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
     .space-y-2 > * + * { margin-top: 8px; }
     .space-y-1\.5 > * + * { margin-top: 6px; }
-    .space-y-1 > * + * { margin-top: 4px; }
     .flex { display: flex; }
     .inline-flex { display: inline-flex; }
     .inline-block { display: inline-block; }
@@ -78,8 +77,8 @@
     .items-center { align-items: center; }
     .items-baseline { align-items: baseline; }
     .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
     .gap-4 { gap: 16px; }
+    .gap-3\.5 { gap: 14px; }
     .gap-3 { gap: 12px; }
     .gap-2\.5 { gap: 10px; }
     .gap-2 { gap: 8px; }
@@ -87,6 +86,7 @@
     .gap-x-5 { column-gap: 20px; }
     .gap-y-2 { row-gap: 8px; }
     .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: 1fr; }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .divide-x > :not([hidden]) ~ :not([hidden]) { border-left: 1px dashed var(--border); }
     .border { border: 1px solid var(--border); }
@@ -106,10 +106,13 @@
     .w-2 { width: 8px; }
     .h-2 { height: 8px; }
     .h-36 { height: 144px; }
+    .text-3xl { font-size: 32px; line-height: 1.1; }
     .text-2xl { font-size: 24px; line-height: 1.2; }
     .text-xl { font-size: 20px; line-height: 1.3; }
     .text-lg { font-size: 18px; line-height: 1.3; }
     .text-base { font-size: 16px; line-height: 1.5; }
+    .text-\[17px\] { font-size: 17px; }
+    .text-\[16\.5px\] { font-size: 16.5px; }
     .text-\[16px\] { font-size: 16px; }
     .text-\[15\.5px\] { font-size: 15.5px; }
     .text-\[15px\] { font-size: 15px; }
@@ -119,28 +122,30 @@
     .text-xs { font-size: 12px; }
     .font-semibold { font-weight: 600; }
     .font-medium { font-weight: 500; }
+    .leading-none { line-height: 1.05; }
     .leading-relaxed { line-height: 1.65; }
     .leading-snug { line-height: 1.35; }
     .tracking-tight { letter-spacing: -0.02em; }
     .tracking-wide { letter-spacing: 0.03em; }
     .text-center { text-align: center; }
     .cursor-pointer { cursor: pointer; }
-    .\!py-1 { padding-top: 4px !important; padding-bottom: 4px !important; }
-    .\!px-2\.5 { padding-left: 10px !important; padding-right: 10px !important; }
+    .hidden { display: none; }
     @media (min-width: 640px) {
       .sm\:px-8 { padding-left: 32px; padding-right: 32px; }
       .sm\:pt-8 { padding-top: 32px; }
       .sm\:p-6 { padding: 24px; }
       .sm\:px-6 { padding-left: 24px; padding-right: 24px; }
-      .sm\:p-4 { padding-left: 16px; padding-right: 16px; padding-top: 16px; padding-bottom: 16px; }
-      .sm\:text-3xl { font-size: 30px; }
+      .sm\:p-4 { padding: 16px; }
+      .sm\:text-4xl { font-size: 38px; line-height: 1.08; }
       .sm\:text-2xl { font-size: 24px; }
       .sm\:text-\[22px\] { font-size: 22px; }
-      .sm\:text-xl { font-size: 20px; }
       .sm\:text-\[19px\] { font-size: 19px; }
+      .sm\:text-\[18px\] { font-size: 18px; }
       .sm\:text-\[17px\] { font-size: 17px; }
+      .sm\:text-\[16\.5px\] { font-size: 16.5px; }
       .sm\:text-base { font-size: 16px; }
       .sm\:h-44 { height: 176px; }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm\:inline { display: inline; }
     }
   </style>
@@ -148,13 +153,12 @@
     * { box-sizing: border-box; }
 
     /* ============================================================
-       rams-braun-ui Core Physics
-       - Fixed 0.8x playback speed (4.2s / 0.8 = 5.25s)
+       rams-braun-ui Design System
+       - Fixed 0.8x playback speed (5.25s) for mechanical loops
        - Matte warm-neutral surfaces, restrained weights (400 / 500–600)
-       - Lowercase technical labels
-       - Web Mode: 8 separated 6px small-radius cards
-       - Flashcard Mode: 8 rounded (18px) name-only cards on one page,
-         instant open/return with no transition effects
+       - Web Mode: separated 6px small-radius cards
+       - Flashcard Mode: rounded (18px) name-only cards on one page,
+         instant open/return with zero transition effects
        ============================================================ */
     body {
       --dur: 5.25s; /* 0.8x speed */
@@ -212,6 +216,44 @@
       box-shadow: inset 0 0 0 1px var(--border);
     }
 
+    /* Category Tag Selector (機械特性 / 物理特性 / 化學特性) */
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--foreground) 3%, var(--background));
+      color: var(--muted-foreground);
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cat-tag:hover {
+      border-color: var(--foreground);
+      color: var(--foreground);
+    }
+    .cat-tag.active {
+      background: var(--foreground);
+      border-color: var(--foreground);
+      color: var(--background);
+    }
+    .cat-tag .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .cat-tag.active .tag-dot {
+      background: var(--error);
+    }
+    .cat-tag .tag-count {
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
     /* Tactile Flat Hardware Key */
     .braun-key {
       display: inline-flex;
@@ -250,7 +292,7 @@
     .braun-key-play:disabled { opacity: 0.6; cursor: default; }
 
     /* ============================================================
-       WEB MODE: 8 Separated Cards with Small Corner Radius (6px)
+       WEB MODE: Separated Cards with Small Corner Radius (6px)
        ============================================================ */
     .braun-web-grid {
       display: grid;
@@ -283,8 +325,22 @@
       background-size: 20px 20px;
     }
 
+    /* Minimal Braun Icon Box for Physical & Chemical Cards */
+    .braun-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--foreground) 3%, var(--card));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--foreground);
+      flex-shrink: 0;
+    }
+
     /* ============================================================
-       FLASHCARD MODE: 8 Rounded Name-Only Cards on One Page
+       FLASHCARD MODE: All Rounded Name-Only Cards on One Page
        Instant open / return with NO transition effects
        ============================================================ */
     .fc-grid {
@@ -364,75 +420,22 @@
       stroke-linejoin: round;
       stroke-linecap: round;
     }
-    .mat-soft {
-      fill: color-mix(in srgb, var(--muted-foreground) 18%, var(--card));
-    }
-    .mat-metal {
-      fill: color-mix(in srgb, var(--muted-foreground) 32%, var(--card));
-    }
-    .mat-strong {
-      fill: color-mix(in srgb, var(--primary) 24%, var(--card));
-    }
-    .mat-strip {
-      fill: color-mix(in srgb, var(--primary) 28%, var(--card));
-    }
-    .mat-strip-bent {
-      fill: color-mix(in srgb, var(--error) 22%, var(--card));
-    }
-    .mat-copper {
-      fill: color-mix(in srgb, var(--warning) 42%, var(--card));
-    }
-    .mat-copper-side {
-      fill: color-mix(in srgb, var(--warning) 62%, var(--foreground));
-    }
-    .mat-support {
-      fill: color-mix(in srgb, var(--muted-foreground) 38%, var(--card));
-    }
-    .force-arrow {
-      fill: var(--error);
-      stroke: var(--foreground);
-      stroke-width: 1.5;
-      stroke-linejoin: round;
-    }
-    .expand-arrow {
-      fill: none;
-      stroke: var(--success);
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .ref-line {
-      stroke: var(--muted-foreground);
-      stroke-width: 1.4;
-      stroke-dasharray: 4 4;
-      opacity: 0.78;
-    }
-    .crack-line {
-      stroke: var(--error);
-      stroke-width: 2.3;
-      stroke-linecap: round;
-      fill: none;
-    }
-    .shock-ring {
-      stroke: var(--success);
-      stroke-width: 2;
-      fill: none;
-    }
-    .svg-label {
-      fill: var(--foreground);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .svg-label-err {
-      fill: var(--error);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .svg-label-ok {
-      fill: var(--success);
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .mat-soft { fill: color-mix(in srgb, var(--muted-foreground) 18%, var(--card)); }
+    .mat-metal { fill: color-mix(in srgb, var(--muted-foreground) 32%, var(--card)); }
+    .mat-strong { fill: color-mix(in srgb, var(--primary) 24%, var(--card)); }
+    .mat-strip { fill: color-mix(in srgb, var(--primary) 28%, var(--card)); }
+    .mat-strip-bent { fill: color-mix(in srgb, var(--error) 22%, var(--card)); }
+    .mat-copper { fill: color-mix(in srgb, var(--warning) 42%, var(--card)); }
+    .mat-copper-side { fill: color-mix(in srgb, var(--warning) 62%, var(--foreground)); }
+    .mat-support { fill: color-mix(in srgb, var(--muted-foreground) 38%, var(--card)); }
+    .force-arrow { fill: var(--error); stroke: var(--foreground); stroke-width: 1.5; stroke-linejoin: round; }
+    .expand-arrow { fill: none; stroke: var(--success); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ref-line { stroke: var(--muted-foreground); stroke-width: 1.4; stroke-dasharray: 4 4; opacity: 0.78; }
+    .crack-line { stroke: var(--error); stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    .shock-ring { stroke: var(--success); stroke-width: 2; fill: none; }
+    .svg-label { fill: var(--foreground); font-size: 12px; font-weight: 600; }
+    .svg-label-err { fill: var(--error); font-size: 12px; font-weight: 600; }
+    .svg-label-ok { fill: var(--success); font-size: 12px; font-weight: 600; }
 
     /* ============================================================
        ANIMATION KEYFRAMES (Fixed 0.8x Speed = 5.25s)
@@ -480,9 +483,9 @@
     /* 02. 硬度 */
     .anim-hard-tip-l { animation: hardTipL var(--dur) ease-in-out infinite; }
     @keyframes hardTipL {
-      0%, 14%   { transform: translateY(-34px); }
+      0%, 14%   { transform: translateY(-18px); }
       32%, 58%  { transform: translateY(22px); }
-      74%, 100% { transform: translateY(-34px); }
+      74%, 100% { transform: translateY(-18px); }
     }
     .anim-hard-dent-l { animation: hardDentL var(--dur) ease-in-out infinite; transform-origin: 110px 104px; }
     @keyframes hardDentL {
@@ -492,9 +495,9 @@
     }
     .anim-hard-tip-r { animation: hardTipR var(--dur) ease-in-out infinite; }
     @keyframes hardTipR {
-      0%, 14%   { transform: translateY(-34px); }
+      0%, 14%   { transform: translateY(-18px); }
       32%, 58%  { transform: translateY(2px); }
-      74%, 100% { transform: translateY(-34px); }
+      74%, 100% { transform: translateY(-18px); }
     }
     .anim-hard-dent-r { animation: hardDentR var(--dur) ease-in-out infinite; }
     @keyframes hardDentR {
@@ -547,7 +550,7 @@
       52%, 100% { opacity: 0; transform: scale(1.4); }
     }
 
-    /* 04. 延展性（左：延性｜右：展性平面面積加闊） */
+    /* 04. 延展性 */
     .anim-duct-wire { animation: ductWire var(--dur) ease-in-out infinite; }
     @keyframes ductWire {
       0%, 10%   { transform: scaleX(0.18); transform-origin: 102px 86px; }
@@ -713,8 +716,7 @@
       94%, 100% { transform: translateY(10px); opacity: 0.35; }
     }
   </style>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;800&display=swap" rel="stylesheet" />
     <style id="dat-site-nav">
@@ -769,11 +771,10 @@
         white-space: nowrap;
       }
     </style>
-
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
 
-  <nav class="dat-site-nav" aria-label="DAT 導覽">
+<nav class="dat-site-nav" aria-label="DAT 導覽">
     <div class="nav-inner">
       <a class="brand" href="https://dat-fgss.github.io/home/">
         <img src="assets/logo-crest.png" alt="粉嶺官立中學校徽" />
@@ -790,15 +791,12 @@
   <!-- Braun Instrument Header Chassis -->
   <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-5 space-y-6">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-[6px] p-5 sm:p-6 space-y-5">
+
+      <!-- Top Row: Enlarged Title (材料的特性) + Mode Switcher -->
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="flex items-center gap-3">
-            <span class="braun-grille" aria-hidden="true"></span>
-            <span class="idx-num text-xs font-medium text-[var(--error)]">01.1</span>
-            <span class="braun-lower text-xs text-[var(--muted-foreground)]">mechanical properties</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight pt-0.5">材料的機械特性</h1>
-          <p class="text-[15px] sm:text-base text-[var(--muted-foreground)]">材料承受外力（拉扯、擠壓、彎曲、刮割、撞擊）時的表現。</p>
+        <div class="flex items-center gap-3.5">
+          <span class="braun-grille" aria-hidden="true"></span>
+          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-none">材料的特性</h1>
         </div>
 
         <!-- Braun Segmented Mode Switcher -->
@@ -808,7 +806,32 @@
         </div>
       </div>
 
-      <!-- Playback Bar: Shown ONLY in Web Mode (Hidden on Flashcard Home) -->
+      <!-- 3 Selectable Property Category Tags + Active Definition -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="材料特性分類">
+          <button type="button" class="cat-tag active" data-cat="mechanical" role="tab" aria-selected="true">
+            <span class="tag-dot"></span>
+            <span>機械特性</span>
+            <span class="idx-num tag-count">08</span>
+          </button>
+          <button type="button" class="cat-tag" data-cat="physical" role="tab" aria-selected="false">
+            <span class="tag-dot"></span>
+            <span>物理特性</span>
+            <span class="idx-num tag-count">08</span>
+          </button>
+          <button type="button" class="cat-tag" data-cat="chemical" role="tab" aria-selected="false">
+            <span class="tag-dot"></span>
+            <span>化學特性</span>
+            <span class="idx-num tag-count">07</span>
+          </button>
+        </div>
+
+        <p id="cat-desc" class="text-[15.5px] sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+          材料承受外力（拉扯、擠壓、彎曲、刮割、撞擊）時的表現。
+        </p>
+      </div>
+
+      <!-- Playback Bar: Shown ONLY in Web Mode + Mechanical Tab -->
       <div id="web-playback-bar" class="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5">
           <button id="btn-toggle" type="button" class="braun-key">
@@ -827,23 +850,16 @@
   </div>
 
   <!-- ============================================================
-       MODE A: 網頁模式 — 8 Separated Cards with Small Radius (6px)
+       MODE A: 網頁模式 — Separated Small-Radius Cards (6px)
        ============================================================ -->
   <main id="view-web" class="max-w-6xl mx-auto px-4 sm:px-8 pb-10 space-y-6">
     <div id="web-grid" class="braun-web-grid"></div>
-
-    <!-- Separated Comparison Footnote Card -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-[6px] p-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-      <span class="idx-num braun-lower text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">note</span>
-      <p class="text-[16px] leading-relaxed flex-1 min-w-[240px]">
-        <strong class="font-semibold">硬度 vs 剛強度</strong>：玻璃表面<strong class="font-semibold">硬度高</strong>（難刮花），但薄玻璃受力容易彎曲折斷，<strong class="font-semibold">剛強度不足</strong>。
-      </p>
-    </section>
+    <section id="web-footnote" class="bg-[var(--card)] border border-[var(--border)] rounded-[6px] p-5"></section>
   </main>
 
   <!-- ============================================================
-       MODE B: 溫習卡模式 — 8 Rounded Name-Only Cards on One Page
-       No playback options on home; instant click-to-open & return
+       MODE B: 溫習卡模式 — Name-Only Rounded Cards on One Page
+       Instant open & return (no transition, no top playback bar)
        ============================================================ -->
   <section id="view-card" class="hidden max-w-6xl mx-auto px-4 sm:px-8 pb-12 space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -857,29 +873,25 @@
       </div>
     </div>
 
-    <!-- All 8 Rounded Name-Only Cards in One View -->
     <div id="fc-grid" class="fc-grid"></div>
   </section>
 
-  <!-- Instant Expanded Flashcard Overlay (No transition effect) -->
+  <!-- Instant Expanded Flashcard Overlay -->
   <div id="fc-overlay" class="fc-overlay" aria-hidden="true">
     <article id="fc-expanded" class="fc-expanded" role="dialog" aria-modal="true" title="再按一次返回溫習卡列表"></article>
   </div>
 
   <script>
-    const PROPERTIES = [
+    // ============================================================
+    // DATA: 1. 機械特性 (8 Animated Side-by-Side Items)
+    // ============================================================
+    const MECHANICAL = [
       {
         id: '01',
         title: '強度／剛強度',
         en: 'strength / stiffness',
-        leftBadge: '低剛強度',
-        leftTone: 'err',
-        leftCap: '受力明顯彎曲',
-        leftEx: '跳水板、薄膠尺',
-        rightBadge: '高剛強度',
-        rightTone: 'ok',
-        rightCap: '受力保持平直',
-        rightEx: '平衡木、工字鋼樑',
+        leftBadge: '低剛強度', leftTone: 'err', leftCap: '受力明顯彎曲', leftEx: '跳水板、薄膠尺',
+        rightBadge: '高剛強度', rightTone: 'ok', rightCap: '受力保持平直', rightEx: '平衡木、工字鋼樑',
         notes: [
           '<strong class="font-semibold">剛強度</strong>：抵抗外力彎曲變形的能力。',
           '<strong class="font-semibold">強度</strong>：不斷裂、不永久變形下可承受的最大負荷（取決於材料、大小及形狀）。'
@@ -923,14 +935,8 @@
         id: '02',
         title: '硬度',
         en: 'hardness',
-        leftBadge: '低硬度',
-        leftTone: 'err',
-        leftCap: '貫穿深、孔穴大',
-        leftEx: '發泡膠、軟木',
-        rightBadge: '高硬度',
-        rightTone: 'ok',
-        rightCap: '難貫穿、孔穴極細',
-        rightEx: '鑽石、高速鋼',
+        leftBadge: '低硬度', leftTone: 'err', leftCap: '貫穿深、孔穴大', leftEx: '發泡膠、軟木',
+        rightBadge: '高硬度', rightTone: 'ok', rightCap: '難貫穿、孔穴極細', rightEx: '鑽石、高速鋼',
         notes: [
           '<strong class="font-semibold">硬度</strong>：抵抗表面切割、刮花、貫穿及磨損的能力。',
           '<strong class="font-semibold">鋼尖下墜測試</strong>：同一高度下墜，孔穴越淺越細，硬度越高。'
@@ -966,14 +972,8 @@
         id: '03',
         title: '韌性',
         en: 'toughness',
-        leftBadge: '低韌性（脆性）',
-        leftTone: 'err',
-        leftCap: '受重擊直接斷裂',
-        leftEx: '玻璃、陶瓷、鑄鐵',
-        rightBadge: '高韌性',
-        rightTone: 'ok',
-        rightCap: '吸收能量、微彎不斷',
-        rightEx: '鋼材、汽車車架',
+        leftBadge: '低韌性（脆性）', leftTone: 'err', leftCap: '受重擊直接斷裂', leftEx: '玻璃、陶瓷、鑄鐵',
+        rightBadge: '高韌性', rightTone: 'ok', rightCap: '吸收能量、微彎不斷', rightEx: '鋼材、汽車車架',
         notes: [
           '<strong class="font-semibold">韌性</strong>：受錘打或扭曲時，吸收能量而不破裂的能力（與脆性相對）。',
           '<strong class="font-semibold">例子</strong>：鋼材、汽車車身骨架、重型工作枱。'
@@ -1024,14 +1024,8 @@
         id: '04',
         title: '延展性（延性＋展性）',
         en: 'ductility & malleability',
-        leftBadge: '延性',
-        leftTone: 'pri',
-        leftCap: '受拉成幼線而不斷裂',
-        leftEx: '銅線、錫線',
-        rightBadge: '展性',
-        rightTone: 'ok',
-        rightCap: '受壓平面面積加闊變薄',
-        rightEx: '金箔、鋁罐、不銹鋼碗',
+        leftBadge: '延性', leftTone: 'pri', leftCap: '受拉成幼線而不斷裂', leftEx: '銅線、錫線',
+        rightBadge: '展性', rightTone: 'ok', rightCap: '受壓平面面積加闊變薄', rightEx: '金箔、鋁罐、不銹鋼碗',
         notes: [
           '<strong class="font-semibold">延展性</strong>：受拉扯、錘打或擠壓變形時，保持強度且不出現裂紋。',
           '<strong class="font-semibold">延性</strong>：拉長成幼線｜<strong class="font-semibold">展性</strong>：壓薄並加闊平面面積成片。'
@@ -1076,14 +1070,8 @@
         id: '05',
         title: '抗衝擊力',
         en: 'impact resistance',
-        leftBadge: '低抗衝擊力',
-        leftTone: 'err',
-        leftCap: '受撞擊破裂、現裂紋',
-        leftEx: '普通玻璃、硬脆膠殼',
-        rightBadge: '高抗衝擊力',
-        rightTone: 'ok',
-        rightCap: '受撞擊外殼完整無裂',
-        rightEx: '安全帽（HDPE）、眼罩（PC）',
+        leftBadge: '低抗衝擊力', leftTone: 'err', leftCap: '受撞擊破裂、現裂紋', leftEx: '普通玻璃、硬脆膠殼',
+        rightBadge: '高抗衝擊力', rightTone: 'ok', rightCap: '受撞擊外殼完整無裂', rightEx: '安全帽（HDPE）、眼罩（PC）',
         notes: [
           '<strong class="font-semibold">抗衝擊力</strong>：承受突發撞擊或跌落時，結構保持完整不出現裂紋。',
           '<strong class="font-semibold">例子</strong>：安全帽（HDPE／碳纖）、保護眼罩（PC）、兒童玩具（ABS）。'
@@ -1123,64 +1111,44 @@
       },
       {
         id: '06',
-        independent: true, /* Independent one-shot Play button + cantilever metal strip! */
+        independent: true,
         title: '彈性與彈性極限',
         en: 'elasticity & elastic limit',
-        leftBadge: '未超彈性極限',
-        leftTone: 'ok',
-        leftCap: '向下受力後回復原位',
-        leftEx: '彈簧鋼片、橡膠、矽膠',
-        rightBadge: '超出彈性極限',
-        rightTone: 'err',
-        rightCap: '越過極限，無法回到原位',
-        rightEx: '永久彎曲變形、功能受損',
+        leftBadge: '未超彈性極限', leftTone: 'ok', leftCap: '向下受力後回復原位', leftEx: '彈簧鋼片、橡膠、矽膠',
+        rightBadge: '超出彈性極限', rightTone: 'err', rightCap: '越過極限，無法回到原位', rightEx: '永久彎曲變形、功能受損',
         notes: [
           '<strong class="font-semibold">彈性</strong>：金屬片受外力彎曲後，移除外力能完全回復原位。',
           '<strong class="font-semibold">彈性極限</strong>：可完全復元的上限；一旦越過便永久變形，不能回到原位。'
         ],
-        /* Interactive cantilever metal strips controlled by independent Play button (plays once!) */
         leftSvg: `
-          <!-- Original horizontal reference line (y=68) -->
           <line x1="44" y1="68" x2="206" y2="68" class="ref-line"/>
           <text x="50" y="57" text-anchor="start" class="svg-label" opacity="0.78">原位</text>
-          <!-- Elastic limit dashed threshold (y=114) -->
           <line x1="44" y1="114" x2="206" y2="114" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.78"/>
           <text x="50" y="128" text-anchor="start" class="svg-label-err" opacity="0.88">彈性極限</text>
-          <!-- Clamped metal strip (JS updates d smoothly) -->
           <path class="elas-strip-l mat-strip mat-outline" d="M 44 64 Q 112 64 180 64 L 180 72 Q 112 72 44 72 Z"/>
-          <!-- Fixed left vise clamp -->
           <rect x="16" y="46" width="28" height="44" rx="2" class="mat-support mat-outline"/>
           <circle cx="30" cy="57" r="2.6" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.4"/>
           <circle cx="30" cy="79" r="2.6" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.4"/>
-          <!-- Downward force arrow (moves with strip tip, fades out on release) -->
           <g class="elas-arrow-l" opacity="0">
             <path d="M167,18 L177,18 L177,40 L183,40 L172,53 L161,40 L167,40 Z" class="force-arrow"/>
             <text x="172" y="13" text-anchor="middle" class="svg-label-err">向下受力</text>
           </g>
-          <!-- End status text -->
           <text x="132" y="146" text-anchor="middle" class="elas-status-l svg-label-ok" opacity="0">✓ 回復原位</text>
         `,
         rightSvg: `
-          <!-- Original horizontal reference line (y=68) -->
           <line x1="44" y1="68" x2="206" y2="68" class="ref-line"/>
           <text x="50" y="57" text-anchor="start" class="svg-label" opacity="0.78">原位</text>
-          <!-- Elastic limit dashed threshold (y=114) -->
           <line x1="44" y1="114" x2="206" y2="114" stroke="var(--error)" stroke-width="1.6" stroke-dasharray="4 3"/>
           <text x="50" y="128" text-anchor="start" class="svg-label-err">彈性極限</text>
-          <!-- Clamped metal strip (crosses limit and stays permanently bent!) -->
           <path class="elas-strip-r mat-strip mat-outline" d="M 44 64 Q 112 64 180 64 L 180 72 Q 112 72 44 72 Z"/>
-          <!-- Yield / permanent crease highlight near clamp -->
           <path class="elas-crease-r crack-line" d="M 52 63 L 48 75 M 60 66 L 55 77" opacity="0"/>
-          <!-- Fixed left vise clamp -->
           <rect x="16" y="46" width="28" height="44" rx="2" class="mat-support mat-outline"/>
           <circle cx="30" cy="57" r="2.6" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.4"/>
           <circle cx="30" cy="79" r="2.6" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.4"/>
-          <!-- Stronger downward force arrow -->
           <g class="elas-arrow-r" opacity="0">
             <path d="M167,18 L177,18 L177,40 L183,40 L172,53 L161,40 L167,40 Z" class="force-arrow"/>
             <text x="172" y="13" text-anchor="middle" class="svg-label-err">越過極限</text>
           </g>
-          <!-- End status text -->
           <text x="132" y="146" text-anchor="middle" class="elas-status-r svg-label-err" opacity="0">✗ 無法回復原位</text>
         `
       },
@@ -1188,14 +1156,8 @@
         id: '07',
         title: '拉力強度',
         en: 'tensile strength',
-        leftBadge: '低拉力強度',
-        leftTone: 'err',
-        leftCap: '受拉變幼並拉斷',
-        leftEx: '幼棉線、薄塑膠袋',
-        rightBadge: '高拉力強度',
-        rightTone: 'ok',
-        rightCap: '受強大拉力不斷裂',
-        rightEx: '起重機鋼纜、吊橋主纜',
+        leftBadge: '低拉力強度', leftTone: 'err', leftCap: '受拉變幼並拉斷', leftEx: '幼棉線、薄塑膠袋',
+        rightBadge: '高拉力強度', rightTone: 'ok', rightCap: '受強大拉力不斷裂', rightEx: '起重機鋼纜、吊橋主纜',
         notes: [
           '<strong class="font-semibold">拉力強度</strong>：承受兩端向外拉力時，抵抗拉長變形或拉斷。',
           '<strong class="font-semibold">例子</strong>：起重機鋼纜、吊橋主纜、安全帶織帶。'
@@ -1243,14 +1205,8 @@
         id: '08',
         title: '壓縮強度',
         en: 'compressive strength',
-        leftBadge: '低壓縮強度',
-        leftTone: 'err',
-        leftCap: '受擠壓被壓扁壓碎',
-        leftEx: '空鋁罐、粉筆、發泡膠柱',
-        rightBadge: '高壓縮強度',
-        rightTone: 'ok',
-        rightCap: '受重壓保持形狀不碎',
-        rightEx: '建築石屎柱、汽車鋼架',
+        leftBadge: '低壓縮強度', leftTone: 'err', leftCap: '受擠壓被壓扁壓碎', leftEx: '空鋁罐、粉筆、發泡膠柱',
+        rightBadge: '高壓縮強度', rightTone: 'ok', rightCap: '受重壓保持形狀不碎', rightEx: '建築石屎柱、汽車鋼架',
         notes: [
           '<strong class="font-semibold">壓縮強度</strong>：承受向內擠壓力時，抵抗壓扁、變形或壓碎。',
           '<strong class="font-semibold">例子</strong>：汽車鋼鐵車架、建築石屎柱、椅腳支架。'
@@ -1286,6 +1242,190 @@
       }
     ];
 
+    // ============================================================
+    // DATA: 2. 物理特性 (8 Items from User Document)
+    // ============================================================
+    const PHYSICAL = [
+      {
+        id: '01',
+        title: '重量／密度',
+        en: 'weight / density',
+        icon: '<path d="M12 4v3m-6 13h12l-1.5-10h-9L6 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+        desc: '單位體積的質量；決定產品是否容易攜帶或具穩重配重感。',
+        examples: '鋁合金、碳纖維（輕量單車／輪椅／摺梯）；鑄鐵（重型底座防傾倒）。'
+      },
+      {
+        id: '02',
+        title: '導熱能力',
+        en: 'thermal conductivity',
+        icon: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a3.5 3.5 0 1 0 4 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor"/>',
+        desc: '傳遞熱能快慢。導熱快助加熱散熱；導熱慢（隔熱）防燙手。',
+        examples: '鋁合金散熱片、不銹鋼鍋底（導熱快）；矽膠隔熱墊、木柄／塑膠手柄（隔熱）。'
+      },
+      {
+        id: '03',
+        title: '導電能力／絕緣性',
+        en: 'electrical conductivity',
+        icon: '<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        desc: '容許電流通過的能力；家電外殼必須用電氣絕緣體防觸電。',
+        examples: '銅線（優良導體）；PVC 電線皮、ABS 家電外殼、FRP 電路板（絕緣保護）。'
+      },
+      {
+        id: '04',
+        title: '透光性',
+        en: 'optical transparency',
+        icon: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        desc: '光線穿透程度（透明／半透明／不透明），影響可視性與光影美學。',
+        examples: 'PC 防護眼罩、PET 透明水樽（透亮可視）；磨砂燈罩（柔化眩光）。'
+      },
+      {
+        id: '05',
+        title: '耐熱性／熔點',
+        en: 'heat resistance',
+        icon: '<path d="M12 3c2.8 3.2 5 6.1 5 9.5a5 5 0 0 1-10 0c0-1.9.9-3.7 2-5.2.3 1.4 1.2 2.2 2.2 2.2.3-2.3.5-4.3.8-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        desc: '高溫環境下保持形狀不軟化變形的能力。',
+        examples: '矽膠（耐 230°C 焗模刮刀）、PP（微波餐盒）；PET 遇滾水即變形。'
+      },
+      {
+        id: '06',
+        title: '防水性／吸水率',
+        en: 'water resistance',
+        icon: '<path d="M12 3.5C8.5 8 6.5 11.2 6.5 14a5.5 5.5 0 0 0 11 0c0-2.8-2-6-5.5-10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        desc: '抵擋水份滲透或吸收濕氣的能力（戶外、浴室產品關鍵）。',
+        examples: 'PVC 雨衣／水管、矽膠密封圈（完全防水）；MDF 板吸水率高受潮即脹。'
+      },
+      {
+        id: '07',
+        title: '表面摩擦力／質感',
+        en: 'surface friction & tactility',
+        icon: '<path d="M4 17h16M5 13l3-3 3 3 3-3 3 3 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '防滑程度與觸感冷暖軟硬，直接影響人體工學握持安全。',
+        examples: 'TPU、矽膠摩擦力大（防滑手機套、電動工具握柄）；實木觸感溫潤舒適。'
+      },
+      {
+        id: '08',
+        title: '隔音／防震性',
+        en: 'acoustic & vibration damping',
+        icon: '<path d="M4 12h3l2-6 3 12 2.5-8 2 4H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '阻隔噪音傳播或吸收運作震動，大幅提升產品使用體驗。',
+        examples: 'MDF 板密度均勻（音響喇叭箱體減共振）；矽膠／橡膠腳墊（家電減震靜音）。'
+      }
+    ];
+
+    // ============================================================
+    // DATA: 3. 化學特性 (7 Items from User Document)
+    // ============================================================
+    const CHEMICAL = [
+      {
+        id: '01',
+        title: '耐腐蝕／防鏽能力',
+        en: 'corrosion resistance',
+        icon: '<path d="M12 3 5 6v5.5c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        desc: '接觸水份、空氣或鹽份時抵抗氧化生鏽的能力（戶外及浴室必備）。',
+        examples: '304 不銹鋼鋅盤、鋁合金戶外工作架、FRP 街頭垃圾桶及獨木舟。'
+      },
+      {
+        id: '02',
+        title: '耐酸／耐鹼性',
+        en: 'acid & alkali resistance',
+        icon: '<path d="M9 3h6M10 3v5.5L5.2 17a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.5V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '接觸酸性食物或鹼性清潔劑時不被侵蝕或變質的能力。',
+        examples: 'PP 食物餐盒（抗食物酸度）、HDPE 漂白水及清潔劑樽。'
+      },
+      {
+        id: '03',
+        title: '抗紫外線（抗 UV）',
+        en: 'uv resistance',
+        icon: '<circle cx="12" cy="11" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.5M4.8 6.8l1.8 1.5M19.2 6.8l-1.8 1.5M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+        desc: '長期在戶外日曬下抵抗褪色、泛黃、粉化或變脆老化的能力。',
+        examples: '戶外帳篷、街頭設施須選抗 UV 材料（如 FRP）；一般 PP／HDPE／PVC 戶外易老化。'
+      },
+      {
+        id: '04',
+        title: '無毒性／食品安全與親膚性',
+        en: 'non-toxicity & skin safety',
+        icon: '<path d="M12 20c4.5-2.5 7-6 7-10.5A4.5 4.5 0 0 0 12 6a4.5 4.5 0 0 0-7 3.5C5 14 7.5 17.5 12 20Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+        desc: '接觸食物、飲品或人體皮膚時不釋出有害物質、不致敏。',
+        examples: '食品級 PP、304 不銹鋼、無毒矽膠（餐具／嬰兒用品）；TPU 親膚防過敏（手錶帶）。'
+      },
+      {
+        id: '05',
+        title: '阻燃性／防火安全',
+        en: 'flame retardancy',
+        icon: '<path d="M12 3c2.5 2.8 4.5 5.4 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.6.7-3.2 1.8-4.6M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '遇高溫或電火花時不易起火燃燒或離火自熄。',
+        examples: '電線外皮（PVC 具阻燃性）、插蘇插座、阻燃電器外殼（如風筒）及公共交通座椅。'
+      },
+      {
+        id: '06',
+        title: '耐油／耐溶劑性',
+        en: 'oil & solvent resistance',
+        icon: '<path d="M7 10a5 5 0 1 0 10 0c0-3-5-7-5-7s-5 4-5 7Zm-2 9h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '接觸油脂、酒精、護髮造型劑或手汗時不溶解、不發黏、不起泡。',
+        examples: 'TPU 電動工具手柄（耐機油）；風筒外殼須抗護髮品與潮濕水氣化學侵蝕。'
+      },
+      {
+        id: '07',
+        title: '可回收性／環保分解',
+        en: 'recyclability & eco-design',
+        icon: '<path d="M7 19H5a2 2 0 0 1-1.7-3l2.2-3.8M11 4.5l1-1.7a2 2 0 0 1 3.5 0l2.2 3.8M19 16l1 1.7a2 2 0 0 1-1.7 3H14M6.5 11.5 9 12l-.5 2.5M18 6.5l-.5 2.5-2.5-.5M14.5 18.5 12.5 20l2 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+        desc: '產品棄置後能否循環再造或自然分解，符合綠色可持續設計（Eco-design）。',
+        examples: 'PET（1 號）、HDPE（2 號）、TPU 及金屬易回收；熱固性塑膠與 FRP 難以回收。'
+      }
+    ];
+
+    const CATEGORIES = {
+      mechanical: {
+        name: '機械特性',
+        desc: '材料承受外力（拉扯、擠壓、彎曲、刮割、撞擊）時的表現。',
+        items: MECHANICAL,
+        footnoteHtml: `
+          <div class="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+            <span class="idx-num braun-lower text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">note</span>
+            <p class="text-[16px] leading-relaxed flex-1 min-w-[240px]">
+              <strong class="font-semibold">硬度 vs 剛強度</strong>：玻璃表面<strong class="font-semibold">硬度高</strong>（難刮花），但薄玻璃受力容易彎曲折斷，<strong class="font-semibold">剛強度不足</strong>。
+            </p>
+          </div>
+        `
+      },
+      physical: {
+        name: '物理特性',
+        desc: '材料本身固有的物理性質，不涉及外力破壞或化學反應，直接決定產品的輕便度、安全性、外觀及使用手感。',
+        items: PHYSICAL,
+        footnoteHtml: `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="idx-num braun-lower text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">口訣</span>
+              <span class="text-[16px] font-semibold">三類特性一秒分辨</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[15px] leading-relaxed">
+              <p><strong class="font-semibold">機械特性</strong> ＝ 問佢「受力」點反應</p>
+              <p><strong class="font-semibold">物理特性</strong> ＝ 問佢「本身」咩狀態</p>
+              <p><strong class="font-semibold">化學特性</strong> ＝ 問佢「接觸外物」會唔會變質／危唔危險</p>
+            </div>
+          </div>
+        `
+      },
+      chemical: {
+        name: '化學特性',
+        desc: '材料與周圍環境（空氣、水、陽光、食物、化學物）接觸時的化學穩定性、安全衛生及環保表現。',
+        items: CHEMICAL,
+        footnoteHtml: `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="idx-num braun-lower text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">口訣</span>
+              <span class="text-[16px] font-semibold">三類特性一秒分辨</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[15px] leading-relaxed">
+              <p><strong class="font-semibold">機械特性</strong> ＝ 問佢「受力」點反應</p>
+              <p><strong class="font-semibold">物理特性</strong> ＝ 問佢「本身」咩狀態</p>
+              <p><strong class="font-semibold">化學特性</strong> ＝ 問佢「接觸外物」會唔會變質／危唔危險</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
     function toneColor(t) {
       if (t === 'err') return 'var(--error)';
       if (t === 'ok') return 'var(--success)';
@@ -1294,36 +1434,19 @@
 
     // ============================================================
     // INDEPENDENT ONE-SHOT ENGINE FOR CARD 06 (Cantilever Metal Strip)
-    // Smooth quadratic Bézier blade deflection + springback / permanent bend
     // ============================================================
     function metalStripPath(deflectionPx) {
-      // Base clamp at x=44, y=68 (thickness 8px: top 64, bottom 72), length ~136px
-      const x0 = 44;
-      const y0 = 68;
-      const d = deflectionPx;
-      // Preserve strip length horizontally as it bends downward
+      const x0 = 44, y0 = 68, d = deflectionPx;
       const tipX = 180 - Math.min(26, (d * d) * 0.0042);
       const tipY = y0 + d;
-      // Control point stays horizontal near clamp for true cantilever physics
       const cx = x0 + (tipX - x0) * 0.56;
       const cy = y0 + d * 0.16;
-
-      // Approximate unit normal at tip for clean 8px strip thickness
-      const tx = tipX - cx;
-      const ty = tipY - cy;
+      const tx = tipX - cx, ty = tipY - cy;
       const len = Math.hypot(tx, ty) || 1;
-      const nx = (-ty / len) * 4;
-      const ny = (tx / len) * 4;
-
-      const topTipX = (tipX - nx).toFixed(1);
-      const topTipY = (tipY - ny).toFixed(1);
-      const botTipX = (tipX + nx).toFixed(1);
-      const botTipY = (tipY + ny).toFixed(1);
-
+      const nx = (-ty / len) * 4, ny = (tx / len) * 4;
       return {
-        d: `M ${x0} ${y0 - 4} Q ${cx.toFixed(1)} ${(cy - 4).toFixed(1)} ${topTipX} ${topTipY} L ${botTipX} ${botTipY} Q ${cx.toFixed(1)} ${(cy + 4).toFixed(1)} ${x0} ${y0 + 4} Z`,
-        tipX,
-        tipY
+        d: `M ${x0} ${y0 - 4} Q ${cx.toFixed(1)} ${(cy - 4).toFixed(1)} ${(tipX - nx).toFixed(1)} ${(tipY - ny).toFixed(1)} L ${(tipX + nx).toFixed(1)} ${(tipY + ny).toFixed(1)} Q ${cx.toFixed(1)} ${(cy + 4).toFixed(1)} ${x0} ${y0 + 4} Z`,
+        tipX, tipY
       };
     }
 
@@ -1345,61 +1468,35 @@
       let rafId = null;
 
       function applyFrame(t) {
-        // Total duration ~4.4s (tuned for 0.8x calm clarity). Plays ONCE and holds at t=1!
-        // Phase 1: 0.00 -> 0.42 push downward
-        // Phase 2: 0.42 -> 0.56 hold under load
-        // Phase 3: 0.56 -> 0.64 release arrow
-        // Phase 4: 0.64 -> 0.88 spring back (L -> 0, R -> permanently bent at +38px!)
-        // Phase 5: 0.88 -> 1.00 hold final state & show result labels
-
-        let defL = 0;
-        let defR = 0;
-        let arrowOp = 0;
-        let statusOp = 0;
-        let creaseOp = 0;
+        let defL = 0, defR = 0, arrowOp = 0, statusOp = 0, creaseOp = 0;
 
         if (t <= 0.42) {
           const p = easeInOut(t / 0.42);
-          defL = 32 * p;   // tip reaches y=100 (clearly above elastic limit y=114)
-          defR = 62 * p;   // tip reaches y=130 (clearly PAST elastic limit y=114!)
+          defL = 32 * p;
+          defR = 62 * p;
           arrowOp = Math.min(1, t / 0.08);
           if (defR > 46) creaseOp = Math.min(1, (defR - 46) / 14);
         } else if (t <= 0.56) {
-          defL = 32;
-          defR = 62;
-          arrowOp = 1;
-          creaseOp = 1;
+          defL = 32; defR = 62; arrowOp = 1; creaseOp = 1;
         } else if (t <= 0.64) {
           const p = (t - 0.56) / 0.08;
-          defL = 32;
-          defR = 62;
-          arrowOp = 1 - p;
-          creaseOp = 1;
+          defL = 32; defR = 62; arrowOp = 1 - p; creaseOp = 1;
         } else if (t <= 0.90) {
           const p = (t - 0.64) / 0.26;
-          // Left: damped elastic snap back cleanly to 0 (原位)
           defL = 32 * Math.exp(-5.2 * p) * Math.cos(p * Math.PI * 1.9);
           if (p > 0.92) defL = 0;
-          // Right: only partial springback (62 -> 38), permanently bent below original line!
           defR = 38 + (62 - 38) * Math.pow(1 - easeInOut(p), 1.4);
-          arrowOp = 0;
-          creaseOp = 1;
+          arrowOp = 0; creaseOp = 1;
           statusOp = p > 0.65 ? Math.min(1, (p - 0.65) / 0.3) : 0;
         } else {
-          defL = 0;
-          defR = 38;
-          arrowOp = 0;
-          creaseOp = 1;
-          statusOp = 1;
+          defL = 0; defR = 38; arrowOp = 0; creaseOp = 1; statusOp = 1;
         }
 
         const geoL = metalStripPath(defL);
         const geoR = metalStripPath(defR);
-
         stripL.setAttribute('d', geoL.d);
         stripR.setAttribute('d', geoR.d);
 
-        // Subtle warm-red tint on right strip once it crosses elastic limit
         if (creaseOp > 0.2) {
           stripR.classList.remove('mat-strip');
           stripR.classList.add('mat-strip-bent');
@@ -1408,30 +1505,21 @@
           stripR.classList.add('mat-strip');
         }
 
-        // Position downward force arrows right above each bending tip
-        const axL = (geoL.tipX - 172).toFixed(1);
-        const ayL = (geoL.tipY - 62).toFixed(1);
-        const axR = (geoR.tipX - 172).toFixed(1);
-        const ayR = (geoR.tipY - 62).toFixed(1);
-
-        arrowL.setAttribute('transform', `translate(${axL}, ${ayL})`);
-        arrowR.setAttribute('transform', `translate(${axR}, ${ayR})`);
+        arrowL.setAttribute('transform', `translate(${(geoL.tipX - 172).toFixed(1)}, ${(geoL.tipY - 62).toFixed(1)})`);
+        arrowR.setAttribute('transform', `translate(${(geoR.tipX - 172).toFixed(1)}, ${(geoR.tipY - 62).toFixed(1)})`);
         arrowL.setAttribute('opacity', arrowOp.toFixed(2));
         arrowR.setAttribute('opacity', arrowOp.toFixed(2));
-
         creaseR.setAttribute('opacity', creaseOp.toFixed(2));
         statusL.setAttribute('opacity', statusOp.toFixed(2));
         statusR.setAttribute('opacity', statusOp.toFixed(2));
       }
 
-      // Initialize at clean rest state
       applyFrame(0);
 
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (rafId) cancelAnimationFrame(rafId);
-
-        const durationMs = 4400; // Calm 0.8x pace, plays ONCE!
+        const durationMs = 4400;
         const startTime = performance.now();
         btn.textContent = '播放中…';
         btn.disabled = true;
@@ -1450,11 +1538,10 @@
         rafId = requestAnimationFrame(tick);
       });
 
-      // Expose direct jump helper for static inspection if needed
       containerEl._applyElasticityFrame = applyFrame;
     }
 
-    function renderStagePanels(item) {
+    function renderMechanicalPanels(item) {
       const lCol = toneColor(item.leftTone);
       const rCol = toneColor(item.rightTone);
       const loopClass = item.independent ? '' : 'loop-anim';
@@ -1481,66 +1568,115 @@
     }
 
     // ============================================================
-    // MODE A: WEB MODE (8 Separated Cards, Small 6px Corners)
+    // APPLICATION STATE
     // ============================================================
-    const webGrid = document.getElementById('web-grid');
-    function renderWebMode() {
-      webGrid.innerHTML = PROPERTIES.map(item => `
-        <article class="braun-card prop-card ${item.independent ? '' : 'cursor-pointer'}" data-id="${item.id}" title="${item.independent ? '按下獨立播放鍵觀看一次測試' : '點擊暫停或繼續此圖動畫'}">
-          <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
-            <div class="flex items-baseline gap-2.5 min-w-0">
-              <span class="idx-num text-sm font-medium text-[var(--error)]">${item.id}</span>
-              <h2 class="text-lg sm:text-[19px] font-semibold tracking-tight truncate">${item.title}</h2>
-            </div>
-            ${item.independent
-              ? `<button type="button" class="elas-play-btn braun-key-play shrink-0">▶ 播放一次</button>`
-              : `<span class="braun-lower text-xs text-[var(--muted-foreground)] shrink-0">${item.en}</span>`}
-          </div>
-
-          <div class="braun-stage grid grid-cols-2 divide-x divide-dashed divide-[var(--border)]">
-            ${renderStagePanels(item)}
-          </div>
-
-          <div class="px-5 py-4 border-t border-[var(--border)] text-[15.5px] sm:text-base leading-relaxed space-y-1.5 mt-auto">
-            ${item.notes.map(n => `<p>${n}</p>`).join('')}
-          </div>
-        </article>
-      `).join('');
-
-      webGrid.querySelectorAll('.prop-card').forEach(card => {
-        if (card.dataset.id === '06') {
-          bindElasticityController(card);
-        } else {
-          card.addEventListener('click', () => card.classList.toggle('card-paused'));
-        }
-      });
-    }
-
-    // ============================================================
-    // MODE B: 8 NAME-ONLY CARDS ON ONE PAGE — INSTANT OPEN / RETURN
-    // (No playback options on home, no transition effects)
-    // ============================================================
-    let cardOrder = PROPERTIES.map((_, i) => i);
-    const masteredSet = new Set();
+    let activeCat = 'mechanical'; // 'mechanical' | 'physical' | 'chemical'
+    let activeMode = 'web';       // 'web' | 'card'
     let openItemId = null;
 
+    const cardOrders = {
+      mechanical: MECHANICAL.map((_, i) => i),
+      physical: PHYSICAL.map((_, i) => i),
+      chemical: CHEMICAL.map((_, i) => i)
+    };
+    const masteredMap = {
+      mechanical: new Set(),
+      physical: new Set(),
+      chemical: new Set()
+    };
+
+    const catDescEl = document.getElementById('cat-desc');
+    const webPlaybackBar = document.getElementById('web-playback-bar');
     const viewWeb = document.getElementById('view-web');
     const viewCard = document.getElementById('view-card');
-    const webPlaybackBar = document.getElementById('web-playback-bar');
-    const modeWebBtn = document.getElementById('mode-web');
-    const modeCardBtn = document.getElementById('mode-card');
-
+    const webGrid = document.getElementById('web-grid');
+    const webFootnote = document.getElementById('web-footnote');
     const fcGrid = document.getElementById('fc-grid');
     const fcOverlay = document.getElementById('fc-overlay');
     const fcExpanded = document.getElementById('fc-expanded');
     const fcMasteredCount = document.getElementById('fc-mastered-count');
+    const modeWebBtn = document.getElementById('mode-web');
+    const modeCardBtn = document.getElementById('mode-card');
+    const catBtns = document.querySelectorAll('.cat-tag');
 
+    // ============================================================
+    // RENDER WEB MODE (All 3 Categories)
+    // ============================================================
+    function renderWebMode() {
+      const cat = CATEGORIES[activeCat];
+      webFootnote.innerHTML = cat.footnoteHtml;
+
+      if (activeCat === 'mechanical') {
+        webGrid.innerHTML = cat.items.map(item => `
+          <article class="braun-card prop-card ${item.independent ? '' : 'cursor-pointer'}" data-id="${item.id}" title="${item.independent ? '按下獨立播放鍵觀看一次測試' : '點擊暫停或繼續此圖動畫'}">
+            <div class="px-5 py-3.5 border-b border-[var(--border)] flex items-center justify-between gap-2">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <span class="idx-num text-sm font-medium text-[var(--error)]">${item.id}</span>
+                <h2 class="text-lg sm:text-[19px] font-semibold tracking-tight truncate">${item.title}</h2>
+              </div>
+              ${item.independent
+                ? `<button type="button" class="elas-play-btn braun-key-play shrink-0">▶ 播放一次</button>`
+                : `<span class="braun-lower text-xs text-[var(--muted-foreground)] shrink-0">${item.en}</span>`}
+            </div>
+
+            <div class="braun-stage grid grid-cols-2 divide-x divide-dashed divide-[var(--border)]">
+              ${renderMechanicalPanels(item)}
+            </div>
+
+            <div class="px-5 py-4 border-t border-[var(--border)] text-[15.5px] sm:text-base leading-relaxed space-y-1.5 mt-auto">
+              ${item.notes.map(n => `<p>${n}</p>`).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        webGrid.querySelectorAll('.prop-card').forEach(card => {
+          if (card.dataset.id === '06') bindElasticityController(card);
+          else card.addEventListener('click', () => card.classList.toggle('card-paused'));
+        });
+      } else {
+        // Physical & Chemical: Clean separated rams-braun-ui small-radius cards
+        webGrid.innerHTML = cat.items.map(item => `
+          <article class="braun-card">
+            <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="braun-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" width="18" height="18">${item.icon}</svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="flex items-baseline gap-2">
+                    <span class="idx-num text-sm font-medium text-[var(--error)]">${item.id}</span>
+                    <h2 class="text-lg sm:text-[19px] font-semibold tracking-tight truncate">${item.title}</h2>
+                  </div>
+                  <p class="braun-lower text-xs text-[var(--muted-foreground)]">${item.en}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <p class="text-[16px] sm:text-[16.5px] leading-relaxed">${item.desc}</p>
+              <div class="pt-3.5 border-t border-[var(--border)] text-[15px] leading-relaxed">
+                <span class="font-semibold text-[var(--muted-foreground)]">應用例子：</span>
+                <span>${item.examples}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    // ============================================================
+    // RENDER FLASHCARD MODE (All 3 Categories — Instant Open/Return)
+    // ============================================================
     function renderFlashcardGrid() {
-      fcMasteredCount.textContent = `已熟習 ${masteredSet.size} / ${PROPERTIES.length}`;
+      const items = CATEGORIES[activeCat].items;
+      const order = cardOrders[activeCat];
+      const mastered = masteredMap[activeCat];
 
-      fcGrid.innerHTML = cardOrder.map(idx => {
-        const item = PROPERTIES[idx];
-        const done = masteredSet.has(item.id);
+      fcMasteredCount.textContent = `已熟習 ${mastered.size} / ${items.length}`;
+
+      fcGrid.innerHTML = order.map(idx => {
+        const item = items[idx];
+        const done = mastered.has(item.id);
         return `
           <button type="button" class="fc-tile" data-id="${item.id}" aria-label="展開${item.title}">
             <div class="flex items-center justify-between w-full">
@@ -1563,54 +1699,92 @@
     }
 
     function openFlashcard(id) {
-      const item = PROPERTIES.find(p => p.id === id);
+      const items = CATEGORIES[activeCat].items;
+      const mastered = masteredMap[activeCat];
+      const item = items.find(p => p.id === id);
       if (!item) return;
 
       openItemId = id;
-      const done = masteredSet.has(item.id);
+      const done = mastered.has(item.id);
 
-      fcExpanded.innerHTML = `
-        <div class="px-5 sm:px-6 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
-          <div class="flex items-baseline gap-2.5 min-w-0">
-            <span class="idx-num text-base font-medium text-[var(--error)]">${item.id}</span>
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight truncate">${item.title}</h2>
-            <span class="braun-lower text-xs text-[var(--muted-foreground)] hidden sm:inline">${item.en}</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            ${item.independent ? `<button type="button" class="elas-play-btn braun-key-play">▶ 播放一次</button>` : ''}
-            <span class="text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">再按返回</span>
-          </div>
-        </div>
-
-        <div class="braun-stage grid grid-cols-2 divide-x divide-dashed divide-[var(--border)]">
-          ${renderStagePanels(item)}
-        </div>
-
-        <div class="px-5 sm:px-6 py-5 border-t border-[var(--border)] space-y-4">
-          <div class="text-[16px] sm:text-[17px] leading-relaxed space-y-2">
-            ${item.notes.map(n => `<p>${n}</p>`).join('')}
+      if (activeCat === 'mechanical') {
+        fcExpanded.innerHTML = `
+          <div class="px-5 sm:px-6 py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div class="flex items-baseline gap-2.5 min-w-0">
+              <span class="idx-num text-base font-medium text-[var(--error)]">${item.id}</span>
+              <h2 class="text-xl sm:text-2xl font-semibold tracking-tight truncate">${item.title}</h2>
+              <span class="braun-lower text-xs text-[var(--muted-foreground)] hidden sm:inline">${item.en}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${item.independent ? `<button type="button" class="elas-play-btn braun-key-play">▶ 播放一次</button>` : ''}
+              <span class="text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)]">再按返回</span>
+            </div>
           </div>
 
-          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
-            <button type="button" id="fc-master-btn" class="braun-key" style="${done ? 'border-color:var(--success);color:var(--success);' : ''}">
-              ${done ? '✓ 已熟習' : '標記已熟習'}
-            </button>
-            <span class="text-xs text-[var(--muted-foreground)]">點擊卡片任意位置或按 Esc 返回</span>
+          <div class="braun-stage grid grid-cols-2 divide-x divide-dashed divide-[var(--border)]">
+            ${renderMechanicalPanels(item)}
           </div>
-        </div>
-      `;
 
-      if (item.independent) {
-        bindElasticityController(fcExpanded);
+          <div class="px-5 sm:px-6 py-5 border-t border-[var(--border)] space-y-4">
+            <div class="text-[16px] sm:text-[17px] leading-relaxed space-y-2">
+              ${item.notes.map(n => `<p>${n}</p>`).join('')}
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="fc-master-btn" class="braun-key" style="${done ? 'border-color:var(--success);color:var(--success);' : ''}">
+                ${done ? '✓ 已熟習' : '標記已熟習'}
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)]">點擊卡片任意位置或按 Esc 返回</span>
+            </div>
+          </div>
+        `;
+        if (item.independent) bindElasticityController(fcExpanded);
+      } else {
+        fcExpanded.innerHTML = `
+          <div class="px-5 sm:px-6 py-5 border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="braun-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18">${item.icon}</svg>
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="idx-num text-base font-medium text-[var(--error)]">${item.id}</span>
+                  <h2 class="text-xl sm:text-2xl font-semibold tracking-tight truncate">${item.title}</h2>
+                </div>
+                <p class="braun-lower text-xs text-[var(--muted-foreground)]">${item.en}</p>
+              </div>
+            </div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">再按返回</span>
+          </div>
+
+          <div class="px-5 sm:px-6 py-6 space-y-5">
+            <div class="space-y-1.5">
+              <p class="text-xs font-medium text-[var(--muted-foreground)]">特性說明</p>
+              <p class="text-[17px] sm:text-[18px] leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="p-4 rounded-[6px] border border-[var(--border)]" style="background: color-mix(in srgb, var(--foreground) 3%, var(--card));">
+              <p class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">產品設計應用例子</p>
+              <p class="text-[16px] leading-relaxed">${item.examples}</p>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" id="fc-master-btn" class="braun-key" style="${done ? 'border-color:var(--success);color:var(--success);' : ''}">
+                ${done ? '✓ 已熟習' : '標記已熟習'}
+              </button>
+              <span class="text-xs text-[var(--muted-foreground)]">點擊卡片任意位置或按 Esc 返回</span>
+            </div>
+          </div>
+        `;
       }
 
       const masterBtn = document.getElementById('fc-master-btn');
       if (masterBtn) {
         masterBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (masteredSet.has(item.id)) masteredSet.delete(item.id);
-          else masteredSet.add(item.id);
-          const isNowDone = masteredSet.has(item.id);
+          if (mastered.has(item.id)) mastered.delete(item.id);
+          else mastered.add(item.id);
+          const isNowDone = mastered.has(item.id);
           masterBtn.textContent = isNowDone ? '✓ 已熟習' : '標記已熟習';
           masterBtn.style.borderColor = isNowDone ? 'var(--success)' : '';
           masterBtn.style.color = isNowDone ? 'var(--success)' : '';
@@ -1634,36 +1808,67 @@
       if (e.target === fcOverlay) closeFlashcard();
     });
 
-    // Mode Switching (Instant, no transition; hides top playback bar in Flashcard Mode)
-    function setMode(mode) {
+    // ============================================================
+    // SYNC UI STATE (Category + Mode)
+    // ============================================================
+    function syncView() {
       if (openItemId) closeFlashcard();
-      const isCard = mode === 'card';
+      const cat = CATEGORIES[activeCat];
+      catDescEl.textContent = cat.desc;
+
+      // Update Category Tag active states
+      catBtns.forEach(btn => {
+        const isAct = btn.dataset.cat === activeCat;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', String(isAct));
+      });
+
+      // Update Mode Switcher states
+      const isCard = activeMode === 'card';
       viewWeb.classList.toggle('hidden', isCard);
       viewCard.classList.toggle('hidden', !isCard);
-      webPlaybackBar.classList.toggle('hidden', isCard);
-      webPlaybackBar.style.display = isCard ? 'none' : '';
-
       modeWebBtn.classList.toggle('active', !isCard);
       modeCardBtn.classList.toggle('active', isCard);
       modeWebBtn.setAttribute('aria-selected', String(!isCard));
       modeCardBtn.setAttribute('aria-selected', String(isCard));
+
+      // Playback bar: ONLY visible in Web Mode + Mechanical Tab
+      const showPlayback = !isCard && activeCat === 'mechanical';
+      webPlaybackBar.classList.toggle('hidden', !showPlayback);
+      webPlaybackBar.style.display = showPlayback ? '' : 'none';
+
       if (isCard) renderFlashcardGrid();
+      else renderWebMode();
     }
 
-    modeWebBtn.addEventListener('click', () => setMode('web'));
-    modeCardBtn.addEventListener('click', () => setMode('card'));
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        syncView();
+      });
+    });
+
+    modeWebBtn.addEventListener('click', () => {
+      activeMode = 'web';
+      syncView();
+    });
+    modeCardBtn.addEventListener('click', () => {
+      activeMode = 'card';
+      syncView();
+    });
 
     // Flashcard Grid Utilities
     document.getElementById('fc-shuffle').addEventListener('click', () => {
-      for (let i = cardOrder.length - 1; i > 0; i--) {
+      const order = cardOrders[activeCat];
+      for (let i = order.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+        [order[i], order[j]] = [order[j], order[i]];
       }
       renderFlashcardGrid();
     });
     document.getElementById('fc-reset').addEventListener('click', () => {
-      cardOrder = PROPERTIES.map((_, i) => i);
-      masteredSet.clear();
+      cardOrders[activeCat] = CATEGORIES[activeCat].items.map((_, i) => i);
+      masteredMap[activeCat].clear();
       renderFlashcardGrid();
     });
 
@@ -1674,7 +1879,7 @@
       }
     });
 
-    // Global Playback Controls (Web Mode — affects looping diagrams; Card 06 is independent)
+    // Global Playback Controls (Web Mode Mechanical Loops Only)
     const body = document.body;
     const btnToggle = document.getElementById('btn-toggle');
     const lblToggle = document.getElementById('lbl-toggle');
@@ -1699,7 +1904,7 @@
     });
 
     // Init
-    renderWebMode();
+    syncView();
   </script>
 </body>
 </html>

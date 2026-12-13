@@ -1,0 +1,357 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 248" width="540" height="248">
+  <defs>
+    <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2DFD6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style><![CDATA[
+    svg { font-family: "Inter", "Helvetica Neue", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+    .bg-card { fill: #F6F5F0; }
+    .divider { stroke: #B8B4AA; stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .mat-outline { stroke: #1F1E1C; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .mat-soft { fill: #E2DFD6; }
+    .mat-metal { fill: #CFCBC1; }
+    .mat-strong { fill: #C8D6E8; }
+    .mat-strip { fill: #C8D6E8; }
+    .mat-strip-bent { fill: #F2C9BA; }
+    .mat-copper { fill: #E7B98A; }
+    .mat-copper-side { fill: #A46A34; }
+    .mat-support { fill: #A8A49A; }
+    .force-arrow { fill: #DF5B26; stroke: #1F1E1C; stroke-width: 1.5; stroke-linejoin: round; }
+    .expand-arrow { fill: none; stroke: #2E7D5B; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ref-line { stroke: #76736C; stroke-width: 1.4; stroke-dasharray: 4 4; opacity: 0.75; }
+    .crack-line { stroke: #DF5B26; stroke-width: 2.3; stroke-linecap: round; fill: none; }
+    .shock-ring { stroke: #2E7D5B; stroke-width: 2; fill: none; }
+    .svg-label { fill: #1F1E1C; font-size: 12.5px; font-weight: 600; }
+    .svg-label-err { fill: #DF5B26; font-size: 12.5px; font-weight: 600; }
+    .svg-label-ok { fill: #2E7D5B; font-size: 12.5px; font-weight: 600; }
+    .lbl-err { fill: #DF5B26; font-size: 13px; font-weight: 600; }
+    .lbl-ok  { fill: #2E7D5B; font-size: 13px; font-weight: 600; }
+    .lbl-pri { fill: #3B5B8C; font-size: 13px; font-weight: 600; }
+    .cap-err { fill: #DF5B26; font-size: 13.5px; font-weight: 600; }
+    .cap-ok  { fill: #2E7D5B; font-size: 13.5px; font-weight: 600; }
+    .cap-pri { fill: #3B5B8C; font-size: 13.5px; font-weight: 600; }
+    .cap-sub { fill: #66645E; font-size: 12px; font-weight: 400; }
+/* 01. 強度／剛強度 */
+    .anim-stiff-arrow-l { animation: stiffArrowL 5.25s ease-in-out infinite; }
+    @keyframes stiffArrowL {
+      0%, 15%   { transform: translateY(-20px); opacity: 0.25; }
+      30%       { transform: translateY(0px); opacity: 1; }
+      55%, 78%  { transform: translateY(32px); opacity: 1; }
+      92%, 100% { transform: translateY(-20px); opacity: 0.25; }
+    }
+    .anim-stiff-beam-flat { animation: stiffBeamFlat 5.25s ease-in-out infinite; }
+    @keyframes stiffBeamFlat {
+      0%, 26%   { opacity: 1; }
+      38%, 82%  { opacity: 0; }
+      92%, 100% { opacity: 1; }
+    }
+    .anim-stiff-beam-bent { animation: stiffBeamBent 5.25s ease-in-out infinite; }
+    @keyframes stiffBeamBent {
+      0%, 26%   { opacity: 0; transform: scaleY(0.15); transform-origin: 110px 88px; }
+      45%, 78%  { opacity: 1; transform: scaleY(1); transform-origin: 110px 88px; }
+      92%, 100% { opacity: 0; transform: scaleY(0.15); transform-origin: 110px 88px; }
+    }
+    .anim-stiff-deflect { animation: stiffDeflect 5.25s ease-in-out infinite; }
+    @keyframes stiffDeflect {
+      0%, 36%   { opacity: 0; }
+      50%, 78%  { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+    .anim-stiff-arrow-r { animation: stiffArrowR 5.25s ease-in-out infinite; }
+    @keyframes stiffArrowR {
+      0%, 15%   { transform: translateY(-20px); opacity: 0.25; }
+      32%, 78%  { transform: translateY(0px); opacity: 1; }
+      92%, 100% { transform: translateY(-20px); opacity: 0.25; }
+    }
+    .anim-stiff-beam-r { animation: stiffBeamR 5.25s ease-in-out infinite; }
+    @keyframes stiffBeamR {
+      0%, 30%   { transform: translateY(0); }
+      36%       { transform: translateY(1.5px); }
+      44%, 100% { transform: translateY(0); }
+    }
+
+    /* 02. 硬度 */
+    .anim-hard-tip-l { animation: hardTipL 5.25s ease-in-out infinite; }
+    @keyframes hardTipL {
+      0%, 14%   { transform: translateY(-34px); }
+      32%, 58%  { transform: translateY(22px); }
+      74%, 100% { transform: translateY(-34px); }
+    }
+    .anim-hard-dent-l { animation: hardDentL 5.25s ease-in-out infinite; transform-origin: 110px 104px; }
+    @keyframes hardDentL {
+      0%, 24%   { opacity: 0; transform: scaleY(0.05); }
+      34%, 86%  { opacity: 1; transform: scaleY(1); }
+      95%, 100% { opacity: 0; transform: scaleY(0.05); }
+    }
+    .anim-hard-tip-r { animation: hardTipR 5.25s ease-in-out infinite; }
+    @keyframes hardTipR {
+      0%, 14%   { transform: translateY(-34px); }
+      32%, 58%  { transform: translateY(2px); }
+      74%, 100% { transform: translateY(-34px); }
+    }
+    .anim-hard-dent-r { animation: hardDentR 5.25s ease-in-out infinite; }
+    @keyframes hardDentR {
+      0%, 28%   { opacity: 0; }
+      34%, 86%  { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    .anim-hard-badge { animation: showAfterImpact 5.25s ease-in-out infinite; }
+    @keyframes showAfterImpact {
+      0%, 42%   { opacity: 0; }
+      52%, 86%  { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+
+    /* 03. 韌性 */
+    .anim-pendulum { transform-origin: 148px 26px; animation: pendulumSwing 5.25s cubic-bezier(0.55, 0.05, 0.65, 0.95) infinite; }
+    @keyframes pendulumSwing {
+      0%, 12%   { transform: rotate(-58deg); }
+      34%       { transform: rotate(8deg); }
+      44%       { transform: rotate(-16deg); }
+      58%, 85%  { transform: rotate(-22deg); }
+      96%, 100% { transform: rotate(-58deg); }
+    }
+    .anim-brittle-top { transform-origin: 68px 94px; animation: brittleSnap 5.25s ease-out infinite; }
+    @keyframes brittleSnap {
+      0%, 32%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      46%       { transform: translate(-14px, -12px) rotate(-36deg); opacity: 1; }
+      68%, 84%  { transform: translate(-20px, 20px) rotate(-72deg); opacity: 0.95; }
+      94%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    }
+    .anim-brittle-shard { animation: brittleShard 5.25s ease-out infinite; }
+    @keyframes brittleShard {
+      0%, 32%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+      38%       { opacity: 1; transform: translate(-14px, -18px) scale(1); }
+      62%, 82%  { opacity: 0.9; transform: translate(-20px, 14px) rotate(-50deg); }
+      92%, 100% { opacity: 0; }
+    }
+    .anim-tough-bar { transform-origin: 68px 134px; animation: toughFlex 5.25s ease-out infinite; }
+    @keyframes toughFlex {
+      0%, 32%   { transform: rotate(0deg); }
+      39%       { transform: rotate(-12deg); }
+      50%       { transform: rotate(-7deg); }
+      62%, 84%  { transform: rotate(-8deg); }
+      95%, 100% { transform: rotate(0deg); }
+    }
+    .anim-impact-burst { transform-origin: 76px 90px; animation: impactBurst 5.25s ease-out infinite; }
+    @keyframes impactBurst {
+      0%, 30%   { opacity: 0; transform: scale(0.3); }
+      36%       { opacity: 1; transform: scale(1.15); }
+      52%, 100% { opacity: 0; transform: scale(1.4); }
+    }
+
+    /* 04. 延展性（左：延性｜右：展性平面面積加闊） */
+    .anim-duct-wire { animation: ductWire 5.25s ease-in-out infinite; }
+    @keyframes ductWire {
+      0%, 10%   { transform: scaleX(0.18); transform-origin: 102px 86px; }
+      68%, 85%  { transform: scaleX(1); transform-origin: 102px 86px; }
+      95%, 100% { transform: scaleX(0.18); transform-origin: 102px 86px; }
+    }
+    .anim-duct-arrow { animation: ductArrow 5.25s ease-in-out infinite; }
+    @keyframes ductArrow {
+      0%, 10%   { transform: translateX(-52px); opacity: 0.4; }
+      20%       { opacity: 1; }
+      68%, 85%  { transform: translateX(0px); opacity: 1; }
+      95%, 100% { transform: translateX(-52px); opacity: 0.4; }
+    }
+    .anim-duct-rod { animation: ductRod 5.25s ease-in-out infinite; }
+    @keyframes ductRod {
+      0%, 10%   { transform: translateX(0px); }
+      68%, 85%  { transform: translateX(18px); }
+      95%, 100% { transform: translateX(0px); }
+    }
+    .anim-mall-press { animation: mallPress 5.25s ease-in-out infinite; }
+    @keyframes mallPress {
+      0%, 10%   { transform: translateY(-6px); opacity: 0.45; }
+      24%, 40%  { transform: translateY(14px); opacity: 1; }
+      52%, 88%  { transform: translateY(-6px); opacity: 0; }
+      100%      { transform: translateY(-6px); opacity: 0.45; }
+    }
+    .anim-mall-block-init { animation: mallBlockInit 5.25s ease-in-out infinite; }
+    @keyframes mallBlockInit {
+      0%, 24%   { opacity: 1; }
+      36%, 88%  { opacity: 0; }
+      96%, 100% { opacity: 1; }
+    }
+    .anim-mall-plate-wide { transform-origin: 110px 98px; animation: mallPlateWide 5.25s ease-out infinite; }
+    @keyframes mallPlateWide {
+      0%, 24%   { opacity: 0; transform: scale(0.48, 0.56); }
+      46%, 86%  { opacity: 1; transform: scale(1, 1); }
+      95%, 100% { opacity: 0; transform: scale(0.48, 0.56); }
+    }
+    .anim-mall-spread { transform-origin: 110px 98px; animation: mallSpread 5.25s ease-out infinite; }
+    @keyframes mallSpread {
+      0%, 34%   { opacity: 0; transform: scale(0.7); }
+      52%, 85%  { opacity: 1; transform: scale(1); }
+      94%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+
+    /* 05. 抗衝擊力 */
+    .anim-drop-l { animation: dropL 5.25s ease-in infinite; }
+    @keyframes dropL {
+      0%, 12%   { transform: translateY(-48px); opacity: 1; }
+      32%       { transform: translateY(18px); opacity: 1; }
+      44%, 84%  { transform: translateY(28px); opacity: 1; }
+      94%, 100% { transform: translateY(-48px); opacity: 0.4; }
+    }
+    .anim-shell-crack { animation: shellCrack 5.25s ease-out infinite; }
+    @keyframes shellCrack {
+      0%, 30%   { opacity: 0; }
+      34%, 84%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    .anim-shell-left-piece { transform-origin: 110px 118px; animation: shellSplitL 5.25s ease-out infinite; }
+    @keyframes shellSplitL {
+      0%, 31%   { transform: translate(0, 0) rotate(0deg); }
+      46%, 84%  { transform: translate(-12px, 4px) rotate(-14deg); }
+      94%, 100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .anim-shell-right-piece { transform-origin: 110px 118px; animation: shellSplitR 5.25s ease-out infinite; }
+    @keyframes shellSplitR {
+      0%, 31%   { transform: translate(0, 0) rotate(0deg); }
+      46%, 84%  { transform: translate(12px, 4px) rotate(14deg); }
+      94%, 100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    .anim-drop-r { animation: dropR 5.25s ease-in-out infinite; }
+    @keyframes dropR {
+      0%, 12%   { transform: translateY(-48px); }
+      32%       { transform: translateY(10px); }
+      45%       { transform: translateY(-14px); }
+      56%       { transform: translateY(2px); }
+      68%, 84%  { transform: translateY(-6px); }
+      94%, 100% { transform: translateY(-48px); }
+    }
+    .anim-helmet-r { transform-origin: 110px 128px; animation: helmetSquish 5.25s ease-out infinite; }
+    @keyframes helmetSquish {
+      0%, 30%   { transform: scale(1, 1); }
+      34%       { transform: scale(1.05, 0.94); }
+      44%, 100% { transform: scale(1, 1); }
+    }
+    .anim-ripple { transform-origin: 110px 124px; animation: rippleOut 5.25s ease-out infinite; }
+    @keyframes rippleOut {
+      0%, 30%   { opacity: 0; transform: scale(0.5); }
+      36%       { opacity: 0.9; transform: scale(1); }
+      58%, 100% { opacity: 0; transform: scale(1.55); }
+    }
+
+    /* 07. 拉力強度 */
+    .anim-tens-l-half1 { animation: tensSnapL 5.25s ease-in-out infinite; }
+    @keyframes tensSnapL {
+      0%, 14%   { transform: translateX(0px); }
+      38%       { transform: translateX(-6px); }
+      46%, 84%  { transform: translateX(-20px); }
+      94%, 100% { transform: translateX(0px); }
+    }
+    .anim-tens-l-half2 { animation: tensSnapR 5.25s ease-in-out infinite; }
+    @keyframes tensSnapR {
+      0%, 14%   { transform: translateX(0px); }
+      38%       { transform: translateX(6px); }
+      46%, 84%  { transform: translateX(20px); }
+      94%, 100% { transform: translateX(0px); }
+    }
+    .anim-tens-gap { animation: tensGap 5.25s ease-in-out infinite; }
+    @keyframes tensGap {
+      0%, 40%   { opacity: 0; }
+      44%, 84%  { opacity: 1; }
+      94%, 100% { opacity: 0; }
+    }
+    .anim-tens-arrow-l { animation: tensPullL 5.25s ease-in-out infinite; }
+    @keyframes tensPullL {
+      0%, 12%   { transform: translateX(4px); opacity: 0.4; }
+      38%, 82%  { transform: translateX(-10px); opacity: 1; }
+      94%, 100% { transform: translateX(4px); opacity: 0.4; }
+    }
+    .anim-tens-arrow-r { animation: tensPullR 5.25s ease-in-out infinite; }
+    @keyframes tensPullR {
+      0%, 12%   { transform: translateX(-4px); opacity: 0.4; }
+      38%, 82%  { transform: translateX(10px); opacity: 1; }
+      94%, 100% { transform: translateX(-4px); opacity: 0.4; }
+    }
+    .anim-tens-strong { transform-origin: 110px 86px; animation: tensStrong 5.25s ease-in-out infinite; }
+    @keyframes tensStrong {
+      0%, 24%   { transform: scaleX(1); }
+      42%, 78%  { transform: scaleX(1.03); }
+      92%, 100% { transform: scaleX(1); }
+    }
+
+    /* 08. 壓縮強度 */
+    .anim-comp-top-l { animation: compTopL 5.25s ease-in-out infinite; }
+    @keyframes compTopL {
+      0%, 14%   { transform: translateY(0px); }
+      48%, 82%  { transform: translateY(28px); }
+      94%, 100% { transform: translateY(0px); }
+    }
+    .anim-comp-bot-l { animation: compBotL 5.25s ease-in-out infinite; }
+    @keyframes compBotL {
+      0%, 14%   { transform: translateY(0px); }
+      48%, 82%  { transform: translateY(-12px); }
+      94%, 100% { transform: translateY(0px); }
+    }
+    .anim-comp-col-l { transform-origin: 110px 104px; animation: compCrushL 5.25s ease-in-out infinite; }
+    @keyframes compCrushL {
+      0%, 14%   { transform: scale(1, 1); }
+      48%, 82%  { transform: scale(1.36, 0.52); }
+      94%, 100% { transform: scale(1, 1); }
+    }
+    .anim-comp-top-r { animation: compTopR 5.25s ease-in-out infinite; }
+    @keyframes compTopR {
+      0%, 14%   { transform: translateY(-10px); opacity: 0.35; }
+      32%, 82%  { transform: translateY(0px); opacity: 1; }
+      94%, 100% { transform: translateY(-10px); opacity: 0.35; }
+    }
+    .anim-comp-bot-r { animation: compBotR 5.25s ease-in-out infinite; }
+    @keyframes compBotR {
+      0%, 14%   { transform: translateY(10px); opacity: 0.35; }
+      32%, 82%  { transform: translateY(0px); opacity: 1; }
+      94%, 100% { transform: translateY(10px); opacity: 0.35; }
+    }
+  
+  ]]></style>
+
+  <rect x="0.75" y="0.75" width="538.5" height="246.5" rx="6" class="bg-card" stroke="#CFCBC1" stroke-width="1.2"/>
+  <rect x="1.5" y="1.5" width="537" height="245" rx="5.5" fill="url(#bpGrid)"/>
+  <line x1="270" y1="14" x2="270" y2="234" class="divider"/>
+
+  <text x="135" y="28" text-anchor="middle" class="lbl-err">● 左：低壓縮強度</text>
+  <text x="405" y="28" text-anchor="middle" class="lbl-ok">● 右：高壓縮強度</text>
+
+  <svg x="25" y="38" width="220" height="154" viewBox="0 0 220 154" overflow="visible">
+
+          <g class="anim-comp-col-l">
+            <rect x="86" y="60" width="48" height="62" rx="4" class="mat-soft mat-outline"/>
+            <path d="M90,74 L112,92 L130,84 M96,104 L124,114" class="crack-line anim-tens-gap"/>
+          </g>
+          <g class="anim-comp-top-l">
+            <path d="M104,12 L116,12 L116,32 L123,32 L110,45 L97,32 L104,32 Z" class="force-arrow"/>
+            <rect x="74" y="48" width="72" height="10" rx="2" class="mat-support mat-outline"/>
+          </g>
+          <g class="anim-comp-bot-l">
+            <rect x="74" y="122" width="72" height="10" rx="2" class="mat-support mat-outline"/>
+          </g>
+          <text x="186" y="94" text-anchor="middle" class="svg-label-err anim-tens-gap">壓扁碎裂</text>
+        
+  </svg>
+  <svg x="295" y="38" width="220" height="154" viewBox="0 0 220 154" overflow="visible">
+
+          <rect x="86" y="58" width="48" height="64" rx="3" class="mat-strong mat-outline"/>
+          <line x1="98" y1="60" x2="98" y2="120" stroke="#1F1E1C" stroke-width="1.3" opacity="0.4"/>
+          <line x1="122" y1="60" x2="122" y2="120" stroke="#1F1E1C" stroke-width="1.3" opacity="0.4"/>
+          <rect x="74" y="48" width="72" height="10" rx="2" class="mat-support mat-outline"/>
+          <rect x="74" y="122" width="72" height="10" rx="2" class="mat-support mat-outline"/>
+          <g class="anim-comp-top-r">
+            <path d="M104,12 L116,12 L116,32 L123,32 L110,45 L97,32 L104,32 Z" class="force-arrow"/>
+          </g>
+          <g class="anim-comp-bot-r">
+            <path d="M104,148 L116,148 L116,142 L123,142 L110,133 L97,142 L104,142 Z" class="force-arrow"/>
+          </g>
+          <text x="186" y="94" text-anchor="middle" class="svg-label-ok anim-tens-gap">屹立不扁</text>
+        
+  </svg>
+
+  <text x="135" y="212" text-anchor="middle" class="cap-err">受擠壓被壓扁壓碎</text>
+  <text x="135" y="232" text-anchor="middle" class="cap-sub">空鋁罐、粉筆、發泡膠柱</text>
+
+  <text x="405" y="212" text-anchor="middle" class="cap-ok">受重壓保持形狀不碎</text>
+  <text x="405" y="232" text-anchor="middle" class="cap-sub">建築石屎柱、汽車鋼架</text>
+</svg>
